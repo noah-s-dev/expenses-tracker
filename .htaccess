@@ -1,0 +1,39 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Set RewriteBase to current directory (works for both root and subdirectories)
+# If project is in a subdirectory like /project_name, uncomment and set:
+# RewriteBase /project_name
+# Otherwise, leave commented for root installation
+
+# Set default index file
+DirectoryIndex index.php
+
+# Handle 404 errors - use relative path to work in subdirectories
+ErrorDocument 404 index.php
+
+# Enable PHP execution
+AddType application/x-httpd-php .php
+
+# Set default character encoding
+AddDefaultCharset UTF-8
+
+# Enable compression for better performance
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
